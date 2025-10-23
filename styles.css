@@ -1,0 +1,1516 @@
+/* Red Hat Design System Variables - PatternFly Inspired */
+:root {
+    /* Red Hat Brand Colors */
+    --red-hat-red: #ee0000;
+    --red-hat-red-hover: #c9190b;
+    --red-hat-red-dark: #a30000;
+    
+    /* Dark Theme Palette */
+    --dark-bg: #151515;
+    --darker-bg: #0f0f0f;
+    --card-bg: #212121;
+    --elevated-bg: #292929;
+    --border-color: #404040;
+    --border-hover: #525252;
+    
+    /* Typography Colors */
+    --text-primary: #ffffff;
+    --text-secondary: #c7c7c7;
+    --text-muted: #8a8d90;
+    --text-inverse: #151515;
+    
+    /* Accent Colors */
+    --blue-accent: #73bcf7;
+    --blue-accent-hover: #2b9af3;
+    --blue-dark: #004368;
+    
+    /* Status Colors */
+    --green-confidence: #3e8635;
+    --green-confidence-light: #5ba352;
+    --yellow-confidence: #f0ab00;
+    --yellow-confidence-light: #f4c430;
+    --red-confidence: #c9190b;
+    --red-confidence-light: #ef4444;
+    
+    /* Shadows & Elevation */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.2);
+    --shadow-xl: 0 12px 24px rgba(0, 0, 0, 0.25);
+    
+    /* Spacing Scale */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    
+    /* Typography Scale */
+    --font-size-xs: 12px;
+    --font-size-sm: 14px;
+    --font-size-md: 16px;
+    --font-size-lg: 18px;
+    --font-size-xl: 24px;
+    --font-size-2xl: 32px;
+    
+    /* Line Heights */
+    --line-height-tight: 1.25;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.75;
+    
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-full: 50%;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden;
+    line-height: var(--line-height-normal);
+    font-size: var(--font-size-md);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure all text elements use Red Hat font */
+*, *::before, *::after {
+    font-family: 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Use Red Hat Display for headings */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Red Hat Display', 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Header */
+.header {
+    background-color: var(--darker-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: var(--space-md) var(--space-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 64px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    z-index: 100;
+    font-family: 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    height: 40px;
+}
+
+.red-hat-logo {
+    height: 32px;
+    width: auto;
+    max-width: 200px;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+    cursor: pointer;
+}
+
+.red-hat-logo:hover {
+    opacity: 0.8;
+}
+
+/* Logo styles updated for SVG usage */
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.search-icon {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.search-icon:hover {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+}
+
+.user-profile-image {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border-color);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.user-profile-image:hover {
+    border-color: transparent;
+    box-shadow: 
+        0 0 0 2px #FB5E5E,
+        0 0 0 3px #BE7740,
+        0 0 0 4px #B4FB5E,
+        0 0 0 5px #40BE46,
+        0 0 0 6px #6EC6F5,
+        0 0 0 7px #5E40BE,
+        var(--shadow-md);
+}
+
+@keyframes rainbowRotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Chat Container */
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 64px);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Chat Content Container - Centered with max-width */
+.chat-content-container {
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 0 var(--space-lg);
+    overflow: hidden;
+}
+
+/* Chat Header */
+.chat-header {
+    background-color: var(--darker-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: var(--space-md) var(--space-lg);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: var(--space-sm);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    z-index: 50;
+    font-family: 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.chat-header::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #F56E6E 0%, #5E40BE 100%);
+    z-index: 1;
+}
+
+.menu-icon {
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+}
+
+.menu-icon:hover {
+    background-color: var(--border-color);
+}
+
+.new-chat-icon {
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 2px;
+    width: 32px;
+    height: 32px;
+}
+
+.new-chat-icon:hover {
+    background-color: var(--border-color);
+}
+
+.chat-title {
+    font-size: var(--font-size-xl);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    letter-spacing: -0.02em;
+    font-family: 'Red Hat Display', 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin-left: 2px;
+}
+
+.preview-badge {
+    background-color: var(--elevated-bg);
+    color: var(--text-secondary);
+    padding: 2px 8px;
+    border-radius: var(--radius-xl);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid var(--border-color);
+    margin-left: 8px;
+}
+
+.expand-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    margin-left: auto;
+}
+
+.expand-button:hover {
+    color: var(--text-primary);
+    background-color: var(--border-color);
+}
+
+/* Welcome Section */
+.welcome-section {
+    padding: var(--space-2xl) 0;
+    text-align: left;
+    margin: 0;
+}
+
+.welcome-section .resource-suggestions {
+    display: flex;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.welcome-title {
+    font-size: var(--font-size-2xl);
+    font-weight: 400;
+    color: var(--blue-accent);
+    margin-bottom: var(--space-sm);
+    letter-spacing: -0.02em;
+    line-height: var(--line-height-tight);
+    font-family: 'Red Hat Display', 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.welcome-subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--text-primary);
+    font-weight: 400;
+    line-height: var(--line-height-normal);
+}
+
+/* Suggested Prompts */
+.suggested-prompts {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: var(--space-sm);
+    justify-content: flex-start;
+}
+
+.prompt-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 200px;
+    min-width: 180px;
+    flex: 1 1 180px;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.prompt-card:hover {
+    background-color: var(--elevated-bg);
+    border-color: var(--accent-color);
+    box-shadow: var(--shadow-md);
+}
+
+.prompt-question {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.4;
+    font-family: 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.prompt-action {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-family: 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+/* Chat Messages */
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: var(--space-lg) 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    scroll-behavior: smooth;
+    align-items: flex-start;
+    min-height: 0;
+}
+
+.message {
+    display: flex;
+    gap: var(--space-md);
+    max-width: 100%;
+    width: 100%;
+    animation: messageSlideIn 0.3s ease-out;
+}
+
+@keyframes messageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message.user-message {
+    align-self: flex-start;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+.message.ai-message {
+    align-self: flex-start;
+}
+
+.message-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-message .message-avatar {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+}
+
+.ai-message .message-avatar {
+    background-color: transparent;
+    border: none;
+}
+
+.ai-avatar-icon {
+    width: 24px;
+    height: 24px;
+    background-image: url('ai-avatar.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.message-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.message-bubble {
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--radius-xl);
+    line-height: var(--line-height-normal);
+    font-size: var(--font-size-md);
+    text-align: left;
+}
+
+.ai-message .message-bubble {
+    max-width: 70ch; /* 80 character limit for readability */
+    background-color: transparent;
+    color: var(--text-primary);
+    padding: 0;
+}
+
+.user-message .message-bubble {
+    background-color: #92C5F9;
+    color: #000000;
+    box-shadow: var(--shadow-sm);
+    max-width: fit-content;
+    width: auto;
+}
+
+.message-timestamp {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ai-tag {
+    background-color: var(--elevated-bg);
+    color: var(--text-secondary);
+    padding: 2px 6px;
+    border-radius: var(--radius-md);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid var(--border-color);
+}
+
+.message-text {
+    margin-bottom: 16px;
+}
+
+/* Resource Cards */
+.resource-suggestions {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding: 0;
+    overflow-x: visible;
+}
+
+
+.resource-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    flex: 0 0 200px;
+    width: 200px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+}
+
+.resource-card:hover {
+    background-color: var(--elevated-bg);
+    border-color: var(--accent-color);
+    box-shadow: var(--shadow-md);
+}
+
+.resource-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue-accent) 0%, var(--green-confidence) 100%);
+    opacity: 0;
+}
+
+.resource-card-header {
+    font-size: 12px;
+    color: white;
+    margin-bottom: var(--space-sm);
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.resource-card-title {
+    font-size: 14px;
+    color: #92C5F9;
+    font-weight: 600;
+    line-height: 1.3;
+    font-family: 'Red Hat Display', 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: var(--space-sm);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.resource-card-title:hover {
+    color: #7BB3F0;
+    text-decoration: underline;
+}
+
+/* Confidence Indicators */
+.confidence-section {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.confidence-badge {
+    background: none;
+    color: white;
+    padding: 0;
+    border-radius: 0;
+    font-size: var(--font-size-xs);
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    box-shadow: none;
+    border: none;
+    position: relative;
+    display: inline-block;
+}
+
+.confidence-badge::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    border-radius: 1px;
+}
+
+/* Confidence-based gradient strokes for badges */
+.confidence-badge.confidence-88::after {
+    background: linear-gradient(90deg, #6EC6F5 0%, #40BE46 100%);
+}
+
+.confidence-badge.confidence-75::after {
+    background: linear-gradient(90deg, #40BE46 0%, #B4FB5E 100%);
+}
+
+.confidence-badge.confidence-62::after {
+    background: linear-gradient(90deg, #B4FB5E 0%, #BE7740 100%);
+}
+
+.confidence-badge.confidence-50::after {
+    background: linear-gradient(90deg, #BE7740 0%, #ff0000 100%);
+}
+
+.confidence-badge.confidence-49::after {
+    background: linear-gradient(90deg, #FB5E5E 0%, #DE54CC 100%);
+}
+
+.verify-sources-btn {
+    background: #92C5F9;
+    border: 1px solid #92C5F9;
+    color: #151515;
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-xl);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: none;
+    letter-spacing: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.verify-sources-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.verify-sources-btn:hover::before {
+    left: 100%;
+}
+
+.verify-sources-btn:hover {
+    background: #7BB3F0;
+    border-color: #7BB3F0;
+    color: #151515;
+    box-shadow: var(--shadow-md);
+}
+
+.message-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+    justify-content: flex-start;
+}
+
+.action-button {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    transition: color 0.2s;
+    font-family: 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-button svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+}
+
+.action-button:hover {
+    color: var(--text-primary);
+    background-color: var(--border-color);
+}
+
+/* Chat Input */
+.chat-input-container {
+    padding: var(--space-md) 0 4px 0;
+    background: linear-gradient(to top, var(--dark-bg), transparent 50%);
+    backdrop-filter: blur(8px);
+    flex-shrink: 0;
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    margin-bottom: 0;
+}
+
+.input-wrapper {
+    display: flex;
+    gap: var(--space-md);
+    align-items: center;
+    background-color: var(--card-bg);
+    border: 2px solid transparent;
+    border-radius: 999px;
+    padding: var(--space-xs) var(--space-sm) var(--space-xs) var(--space-lg);
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: visible;
+    background-image: linear-gradient(var(--card-bg), var(--card-bg)), linear-gradient(90deg, #F56E6E 0%, #5E40BE 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+}
+
+/* Removed ::before pseudo-element - using background-image gradient border instead */
+
+.input-wrapper:focus-within {
+    border-color: var(--blue-accent);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+/* Caret Button and Dropdown */
+.input-caret-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.caret-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.caret-button:hover {
+    background-color: var(--border-color);
+}
+
+.caret-button svg {
+    transition: transform 0.2s ease;
+}
+
+.caret-button.open svg {
+    transform: rotate(180deg);
+}
+
+.caret-dropdown {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+    margin-bottom: 4px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: all 0.2s ease;
+    min-width: 280px;
+}
+
+.caret-dropdown.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.caret-dropdown-item {
+    padding: var(--space-sm) var(--space-md);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.caret-dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.caret-dropdown-item:hover {
+    background-color: var(--elevated-bg);
+}
+
+/* Focus state handled by main gradient border */
+
+.message-input {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: var(--font-size-md);
+    padding: var(--space-md) 0;
+    outline: none;
+    line-height: var(--line-height-normal);
+    font-family: 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.message-input::placeholder {
+    color: var(--text-muted);
+}
+
+.send-button {
+    background: transparent;
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: none;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.send-button:hover {
+    opacity: 0.8;
+}
+
+.send-button:disabled {
+    background-color: var(--border-color);
+    cursor: not-allowed;
+}
+
+.ai-disclaimer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #92C5F9;
+    margin-top: 8px;
+    margin-bottom: 4px;
+    justify-content: center;
+    padding: 2px 0;
+}
+
+/* Dark Theme Toggle */
+.theme-toggle {
+    position: sticky;
+    bottom: 4px;
+    left: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 0;
+    z-index: 10;
+    background: linear-gradient(to top, var(--dark-bg), transparent 50%);
+    backdrop-filter: blur(8px);
+    padding: 0;
+    margin-left: -var(--space-lg);
+    padding-left: var(--space-lg);
+    margin-bottom: 0;
+    height: 20px;
+}
+
+.theme-toggle-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s ease;
+}
+
+.theme-toggle-button:hover {
+    opacity: 0.8;
+}
+
+.theme-toggle-button svg {
+    display: block;
+}
+
+.toggle-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* Verification Panel */
+.verification-panel {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100vh;
+    background-color: var(--darker-bg);
+    border-left: 1px solid var(--border-color);
+    transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+    box-shadow: var(--shadow-xl);
+    backdrop-filter: blur(8px);
+}
+
+.verification-panel.open {
+    right: 0;
+}
+
+.panel-header {
+    padding: 12px 24px 8px 24px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.close-button {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    font-family: 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.close-button:hover {
+    color: var(--text-primary);
+    background-color: var(--border-color);
+}
+
+.panel-content {
+    padding: 0;
+}
+
+.overall-confidence {
+    padding: 8px 24px 16px 24px;
+}
+
+.sources-container {
+    padding: 0 24px;
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+}
+
+.sources-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sources-container::-webkit-scrollbar-track {
+    background: transparent;
+    margin-left: 8px;
+}
+
+.sources-container::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+    border: 2px solid var(--background);
+}
+
+.sources-container::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+.confidence-indicator {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 8px;
+}
+
+.confidence-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #40BE46 0%, #6EC6F5 100%);
+    flex-shrink: 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.confidence-dot.confidence-88 {
+    background: linear-gradient(90deg, #6EC6F5 0%, #40BE46 100%);
+}
+
+.confidence-dot.confidence-75 {
+    background: linear-gradient(90deg, #40BE46 0%, #B4FB5E 100%);
+}
+
+.confidence-dot.confidence-62 {
+    background: linear-gradient(90deg, #B4FB5E 0%, #BE7740 100%);
+}
+
+.confidence-dot.confidence-50 {
+    background: linear-gradient(90deg, #BE7740 0%, #ff0000 100%);
+}
+
+.confidence-dot.confidence-49 {
+    background: linear-gradient(90deg, #FB5E5E 0%, #DE54CC 100%);
+}
+
+.confidence-text {
+    font-size: 16px;
+    color: var(--text-primary);
+    font-weight: 500;
+    font-family: 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.why-confidence {
+    background: none;
+    border: none;
+    color: #92C5F9;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    transition: color 0.2s ease;
+    padding: 0;
+}
+
+.why-confidence:hover {
+    color: #7BB3F0;
+    text-decoration: underline;
+}
+
+.why-confidence.open svg {
+    transform: rotate(180deg);
+}
+
+.confidence-explanation {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    margin-top: 0;
+}
+
+.confidence-explanation.open {
+    max-height: 200px;
+    margin-top: 12px;
+}
+
+.confidence-explanation p {
+    color: white;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+    font-family: 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.source-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 8px var(--space-md) var(--space-md) var(--space-md);
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.source-card:hover {
+    background-color: var(--elevated-bg);
+    border-color: var(--accent-color);
+    box-shadow: var(--shadow-md);
+}
+
+.source-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.source-header::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: var(--border-color);
+}
+
+.source-title {
+    font-size: 16px;
+    color: #92C5F9;
+    font-weight: 600;
+    font-family: 'Red Hat Display', 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    padding-top: 6px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.source-title:hover {
+    color: #7BB3F0;
+    text-decoration: underline;
+}
+
+.source-platform {
+    font-size: 12px;
+    color: #d9d9d9;
+    font-family: 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin-bottom: 8px;
+}
+
+.source-date {
+    font-size: 12px;
+    color: #d9d9d9;
+    font-family: 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.source-snippet {
+    font-size: 14px;
+    color: white;
+    font-family: 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.4;
+    margin-bottom: 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.source-confidence {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+
+.confidence-label {
+    font-size: 12px;
+    color: white;
+    font-family: 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+
+.confidence-why {
+    background: none;
+    border: none;
+    color: #92C5F9;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    transition: color 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+}
+
+.confidence-why:hover {
+    color: #7BB3F0;
+    text-decoration: underline;
+}
+
+.confidence-why svg {
+    transition: transform 0.2s ease;
+}
+
+.confidence-why.open svg {
+    transform: rotate(180deg);
+}
+
+.source-explanation {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    margin-top: 0;
+}
+
+.source-explanation.open {
+    max-height: 200px;
+    margin-top: 12px;
+}
+
+.source-explanation p {
+    color: white;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+    font-family: 'Red Hat Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+
+.source-description {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.panel-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.panel-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Typing Indicator */
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+
+.typing-indicator.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ai-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--blue-accent);
+    border: 2px solid var(--green-confidence);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ai-icon {
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+}
+
+.typing-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.typing-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #666666;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(1) { 
+    animation-delay: 0s; 
+}
+.typing-dots span:nth-child(2) { 
+    animation-delay: 0.2s; 
+}
+.typing-dots span:nth-child(3) { 
+    animation-delay: 0.4s; 
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* AI Avatar Rainbow Animation */
+@keyframes rainbowGradient {
+    0% {
+        stop-color: #FB5E5E;
+    }
+    16.66% {
+        stop-color: #BE7740;
+    }
+    33.33% {
+        stop-color: #B4FB5E;
+    }
+    50% {
+        stop-color: #40BE46;
+    }
+    66.66% {
+        stop-color: #6EC6F5;
+    }
+    83.33% {
+        stop-color: #5E40BE;
+    }
+    100% {
+        stop-color: #FB5E5E;
+    }
+}
+
+@keyframes rainbowGradient2 {
+    0% {
+        stop-color: #5E40BE;
+    }
+    16.66% {
+        stop-color: #FB5E5E;
+    }
+    33.33% {
+        stop-color: #BE7740;
+    }
+    50% {
+        stop-color: #B4FB5E;
+    }
+    66.66% {
+        stop-color: #40BE46;
+    }
+    83.33% {
+        stop-color: #6EC6F5;
+    }
+    100% {
+        stop-color: #5E40BE;
+    }
+}
+
+.ai-avatar-animated .rainbow-stop-1 {
+    animation: rainbowGradient 2s linear infinite;
+}
+
+.ai-avatar-animated .rainbow-stop-2 {
+    animation: rainbowGradient2 2s linear infinite;
+}
+
+/* Confidence-based gradients */
+.ai-avatar-confidence-88 .confidence-stop-1 {
+    stop-color: #6EC6F5;
+}
+
+.ai-avatar-confidence-88 .confidence-stop-2 {
+    stop-color: #40BE46;
+}
+
+.ai-avatar-confidence-75 .confidence-stop-1 {
+    stop-color: #40BE46;
+}
+
+.ai-avatar-confidence-75 .confidence-stop-2 {
+    stop-color: #B4FB5E;
+}
+
+.ai-avatar-confidence-62 .confidence-stop-1 {
+    stop-color: #B4FB5E;
+}
+
+.ai-avatar-confidence-62 .confidence-stop-2 {
+    stop-color: #BE7740;
+}
+
+.ai-avatar-confidence-50 .confidence-stop-1 {
+    stop-color: #BE7740;
+}
+
+.ai-avatar-confidence-50 .confidence-stop-2 {
+    stop-color: #ff0000;
+}
+
+.ai-avatar-confidence-49 .confidence-stop-1 {
+    stop-color: #FB5E5E;
+}
+
+.ai-avatar-confidence-49 .confidence-stop-2 {
+    stop-color: #DE54CC;
+}
+
+/* Scrollbar Styling */
+.chat-messages::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+    margin-left: 8px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+    border: 2px solid var(--background);
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+    .suggested-prompts {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .prompt-card {
+        width: 100%;
+        max-width: 300px;
+        min-width: auto;
+    }
+    
+    .welcome-section {
+        overflow: visible;
+        padding-bottom: var(--space-2xl);
+    }
+}
+
+@media (max-width: 768px) {
+    .verification-panel {
+        width: 100vw;
+        right: -100vw;
+    }
+    
+    .resource-suggestions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .resource-card {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .welcome-section .resource-suggestions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .welcome-section .prompt-card {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .header {
+        padding: 12px 16px;
+    }
+    
+    .chat-header {
+        padding: 16px;
+    }
+    
+    .chat-content-container {
+        padding: 0 var(--space-md);
+    }
+    
+    .chat-messages {
+        padding: var(--space-md) 0;
+    }
+    
+    .chat-input-container {
+        padding: var(--space-md) 0;
+    }
+}

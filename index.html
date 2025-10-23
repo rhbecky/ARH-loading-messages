@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Hat Customer Portal - Ask Red Hat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@300;400;500;600;700&family=Red+Hat+Display:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <img src="redhat-logo.svg" alt="Red Hat Customer Portal" class="red-hat-logo">
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="search-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <circle cx="11" cy="11" r="8" stroke="white" stroke-width="2"/>
+                    <path d="M21 21l-4.35-4.35" stroke="white" stroke-width="2"/>
+                </svg>
+                <span>Search</span>
+            </div>
+            <div class="user-profile">
+                <img src="user-avatar.png" alt="Ruby Von Rails" class="user-profile-image">
+            </div>
+        </div>
+    </header>
+
+    <!-- Chat Interface -->
+    <div class="chat-container">
+        <!-- Chat Header -->
+        <div class="chat-header">
+            <div class="menu-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 12h18M3 6h18M3 18h18" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="new-chat-icon" id="newChatIcon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h1 class="chat-title">Ask Red Hat <span class="preview-badge">PREVIEW</span></h1>
+            <div class="expand-button">
+                <span>EXPAND</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" stroke="white" stroke-width="2"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Chat Content Container -->
+        <div class="chat-content-container">
+            <!-- Welcome Message -->
+            <div class="welcome-section">
+                <h2 class="welcome-title">Hello Ruby Von Rails,</h2>
+                <p class="welcome-subtitle">How may I help you today?</p>
+                
+                <!-- Suggested Prompts -->
+                <div class="suggested-prompts">
+                    <div class="prompt-card" data-prompt="How do I get started with OpenShift?">
+                        <div class="prompt-question">How do I get started with OpenShift?</div>
+                        <div class="prompt-action">Quick start</div>
+                    </div>
+                    <div class="prompt-card" data-prompt="Tell me about expert OpenShift best practices">
+                        <div class="prompt-question">Tell me about expert OpenShift best practices</div>
+                        <div class="prompt-action">Learn more</div>
+                    </div>
+                    <div class="prompt-card" data-prompt="What about subscriptions?">
+                        <div class="prompt-question">What about subscriptions?</div>
+                        <div class="prompt-action">Resume chat</div>
+                    </div>
+                    <div class="prompt-card" data-prompt="Tell me about experimental features">
+                        <div class="prompt-question">Tell me about experimental features</div>
+                        <div class="prompt-action">Explore</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <!-- Messages will be dynamically added here -->
+            </div>
+
+            <!-- Chat Input -->
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <div class="input-caret-container">
+                        <button id="caretButton" class="caret-button">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 10L8 6L12 10" stroke="#92C5F9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <div id="caretDropdown" class="caret-dropdown">
+                            <div class="caret-dropdown-item" data-prompt="How do I get started with OpenShift?">How do I get started with OpenShift?</div>
+                            <div class="caret-dropdown-item" data-prompt="Tell me about expert OpenShift best practices">Tell me about expert OpenShift best practices</div>
+                            <div class="caret-dropdown-item" data-prompt="What about subscriptions?">What about subscriptions?</div>
+                            <div class="caret-dropdown-item" data-prompt="Tell me about experimental features">Tell me about experimental features</div>
+                        </div>
+                    </div>
+                    <input type="text" id="messageInput" placeholder="Ask anything" class="message-input">
+                    <button id="sendButton" class="send-button">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19.4577 0.216824C19.8522 0.490262 20.0592 0.962918 19.985 1.43557L17.485 17.6856C17.4264 18.0645 17.196 18.3965 16.86 18.584C16.5241 18.7715 16.1217 18.7949 15.7663 18.6465L11.0944 16.7051L8.41862 19.5996C8.07096 19.9785 7.52409 20.1035 7.04362 19.916C6.56315 19.7285 6.25065 19.2637 6.25065 18.7481V15.4824C6.25065 15.3262 6.30924 15.1778 6.41471 15.0645L12.9616 7.91995C13.1882 7.67386 13.1803 7.29495 12.946 7.06057C12.7116 6.8262 12.3327 6.81057 12.0866 7.03323L4.14128 14.0918L0.692057 12.3653C0.277995 12.1582 0.0123697 11.7442 0.000650998 11.2832C-0.0110678 10.8223 0.23112 10.3926 0.629557 10.1621L18.1296 0.162137C18.5475 -0.0761446 19.0632 -0.0527071 19.4577 0.216824Z" fill="#92C5F9"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="ai-disclaimer">
+                    Always review AI generated content prior to use. 
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M6.78123 13.5625C10.5261 13.5625 13.5625 10.5272 13.5625 6.78123C13.5625 3.03742 10.5261 0 6.78123 0C3.03632 0 0 3.03742 0 6.78123C0 10.5272 3.03632 13.5625 6.78123 13.5625ZM6.78123 5.30467C6.14696 5.30467 5.6328 4.79051 5.6328 4.15624C5.6328 3.52197 6.14696 3.0078 6.78123 3.0078C7.41551 3.0078 7.92967 3.52197 7.92967 4.15624C7.92967 4.79051 7.41551 5.30467 6.78123 5.30467ZM7.98436 10.2812H5.57811C5.39691 10.2812 5.24999 10.1343 5.24999 9.9531V9.29685C5.24999 9.11565 5.39691 8.96873 5.57811 8.96873H5.90624V7.21873H5.57811C5.39691 7.21873 5.24999 7.07181 5.24999 6.89061V6.23436C5.24999 6.05315 5.39691 5.90624 5.57811 5.90624H7.32811C7.50931 5.90624 7.65623 6.05315 7.65623 6.23436V8.96873H7.98436C8.16556 8.96873 8.31248 9.11565 8.31248 9.29685V9.9531C8.31248 10.1343 8.16556 10.2812 7.98436 10.2812Z" fill="#92C5F9"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dark Theme Toggle -->
+        <div class="theme-toggle">
+            <button id="themeToggle" class="theme-toggle-button">
+                <svg width="36" height="20" viewBox="0 0 36 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="36" height="20" rx="10" fill="#8CC7F7"/>
+                    <circle cx="26" cy="10" r="6" fill="#151515"/>
+                </svg>
+            </button>
+            <span class="toggle-label">Dark theme</span>
+        </div>
+    </div>
+
+    <!-- Verification Panel -->
+    <div class="verification-panel" id="verificationPanel">
+        <div class="panel-header">
+            <button class="close-button" id="closePanel">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6l12 12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="panel-content">
+            <div class="overall-confidence">
+                <div class="confidence-indicator">
+                    <div class="confidence-dot"></div>
+                    <span class="confidence-text">Overall confidence 93%</span>
+                </div>
+                <button class="why-confidence" id="whyConfidenceBtn">Why this confidence score? 
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="confidence-explanation" id="confidenceExplanation">
+                    <p>This confidence score reflects the quality and relevance of the available sources. Higher scores indicate well-documented, authoritative resources with strong alignment to your query. Lower scores suggest limited documentation or sources that may require additional verification.</p>
+                </div>
+            </div>
+            <div class="sources-container" id="sourcesContainer">
+                <!-- Sources will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay for panel -->
+    <div class="panel-overlay" id="panelOverlay"></div>
+
+    <script src="responses.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
