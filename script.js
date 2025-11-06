@@ -356,14 +356,32 @@ class ChatInterface {
         // Add user message
         this.addUserMessage(message);
 
-        // Show typing indicator
+        // Get loading time based on question
+        const loadingTime = this.getLoadingTime(message);
+
+        // Show typing indicator (triple dots) for 4 seconds
         this.showTypingIndicator();
 
-        // Simulate AI processing delay (5 seconds for demo)
-        await this.delay(5000);
-
-        // Hide typing indicator
+        // Wait 4 seconds, then fade out dots (400ms) and start loading messages
+        await this.delay(4000);
+        
+        // Fade out typing indicator
         this.hideTypingIndicator();
+
+        // Wait for fade out transition (400ms), then start loading messages
+        await this.delay(400);
+
+        // Show loading messages (adjust loading time to account for the 4.4s already elapsed)
+        const remainingLoadingTime = Math.max(0, loadingTime - 4400);
+        if (remainingLoadingTime > 0) {
+            this.showLoadingMessages(remainingLoadingTime);
+        }
+
+        // Wait for the remaining loading time
+        await this.delay(remainingLoadingTime);
+
+        // Hide loading messages
+        this.hideLoadingMessages();
 
         // Get AI response
         const response = responseDatabase.findResponse(message);
@@ -371,6 +389,9 @@ class ChatInterface {
 
         // Add AI message
         this.addAIMessage(response);
+
+        // Re-enable send button
+        this.sendButton.disabled = false;
 
         // Scroll to bottom
         this.scrollToBottom();
@@ -760,9 +781,150 @@ class ChatInterface {
         });
     }
 
-    showTypingIndicator() {
-        console.log('Showing typing indicator...');
+    getLoadingTime(message) {
+        const lowerMessage = message.toLowerCase();
         
+        if (lowerMessage.includes('how do i get started with openshift') || 
+            lowerMessage.includes('get started with openshift')) {
+            return 8800; // 8.8 seconds
+        } else if (lowerMessage.includes('expert openshift best practices') || 
+                   lowerMessage.includes('best practices')) {
+            return 13200; // 13.2 seconds
+        } else if (lowerMessage.includes('subscriptions') || 
+                   lowerMessage.includes('subscription')) {
+            return 30000; // 30 seconds
+        } else if (lowerMessage.includes('experimental features') || 
+                   lowerMessage.includes('experimental')) {
+            return 60000; // 60 seconds
+        }
+        
+        // Default loading time
+        return 5000;
+    }
+
+    showLoadingMessages(loadingTime) {
+        const aiContainer = document.getElementById('aiMessageContainer');
+        if (!aiContainer) return;
+
+        const contentDiv = aiContainer.querySelector('.message-content');
+        if (!contentDiv) return;
+
+        // Remove existing loading messages if any
+        const existingLoading = contentDiv.querySelector('.loading-message-container');
+        if (existingLoading) {
+            existingLoading.remove();
+        }
+
+        // Create loading message container
+        const loadingContainer = document.createElement('div');
+        loadingContainer.className = 'loading-message-container';
+        contentDiv.appendChild(loadingContainer);
+
+        // Loading messages pool
+        const loadingMessages = [
+            'Gathering insights from our knowledgebase…',
+            'Checking documentation and past discussions…',
+            'Finding the most relevant references for your question…',
+            'Curating results tailored to your search…',
+            'Sharpening your answer…',
+            'Almost done. Summarizing for clarity…',
+            'Hang on, we\'re connecting a few dots…'
+        ];
+
+        // Fallback messages pool
+        const fallbackMessages = [
+            'Still processing your request. Thank you for your patience…',
+            'Almost there. Finalizing results…',
+            'Preparing your recommendations…',
+            'Performing a deeper check to refine the output…',
+            'Optimizing your answer for clarity…',
+            'Verifying results before displaying them…'
+        ];
+
+        // Shuffle arrays for randomness
+        const shuffledLoading = [...loadingMessages].sort(() => Math.random() - 0.5);
+        const shuffledFallback = [...fallbackMessages].sort(() => Math.random() - 0.5);
+
+        // Show 3 initial messages (4 seconds each = 12 seconds, plus 1.2 seconds for transitions)
+        // Total: 13.2 seconds before fallback
+        const initialMessages = shuffledLoading.slice(0, 3);
+        let currentMessageIndex = 0;
+        let fallbackShown = false;
+        let startTime = Date.now();
+        const messageDuration = 4000; // 4 seconds visible
+        const transitionDuration = 400; // 400ms crossfade
+        const totalMessageTime = messageDuration + transitionDuration; // 4.4 seconds per message
+        const fallbackStartTime = 13200; // 13.2 seconds (3 messages × 4.4s)
+        
+        // Select one fallback message that will persist
+        const persistentFallbackMessage = shuffledFallback[0];
+
+        const showNextMessage = () => {
+            const elapsedTime = Date.now() - startTime;
+            
+            // Check if we should continue
+            if (elapsedTime >= loadingTime) {
+                return;
+            }
+
+            // Get the current message element if it exists
+            const currentMessage = loadingContainer.querySelector('.loading-message');
+            
+            let messageText;
+            let isFallback = false;
+            
+            // Show initial messages first (max 3)
+            if (currentMessageIndex < initialMessages.length) {
+                messageText = initialMessages[currentMessageIndex];
+                currentMessageIndex++;
+            } else if (!fallbackShown) {
+                // After 3 messages, show the persistent fallback message (only once)
+                messageText = persistentFallbackMessage;
+                fallbackShown = true;
+                isFallback = true;
+            } else {
+                // Fallback already shown, don't schedule any more messages
+                return;
+            }
+
+            // Create new message element
+            const messageElement = document.createElement('div');
+            messageElement.className = 'loading-message loading-message-enter';
+            messageElement.textContent = messageText;
+            
+            // If there's a current message, fade it out first
+            if (currentMessage) {
+                currentMessage.classList.add('loading-message-exit');
+                // Wait for fade out, then add new message
+                setTimeout(() => {
+                    loadingContainer.innerHTML = '';
+                    loadingContainer.appendChild(messageElement);
+                }, transitionDuration);
+            } else {
+                // First message, just add it
+                loadingContainer.appendChild(messageElement);
+            }
+
+            // Only schedule next message if we haven't shown the fallback yet
+            if (!isFallback) {
+                // Schedule next message after the current message has been visible for 4 seconds
+                // (plus transition time if not the first message)
+                const delay = currentMessage ? totalMessageTime : messageDuration;
+                const nextElapsedTime = elapsedTime + delay;
+                if (nextElapsedTime < loadingTime) {
+                    setTimeout(showNextMessage, delay);
+                }
+            }
+            // If fallback is shown, it will persist until hideLoadingMessages() is called
+        };
+
+        // Start showing messages immediately
+        showNextMessage();
+        
+        this.scrollToBottom();
+    }
+
+    showTypingIndicator() {
         // Find the AI message container and add typing dots to it
         const aiContainer = document.getElementById('aiMessageContainer');
         if (aiContainer) {
@@ -785,15 +947,30 @@ class ChatInterface {
     }
 
     hideTypingIndicator() {
-        console.log('Hiding typing indicator...');
-        
-        // Remove typing dots from AI container
+        // Remove typing dots from AI container with fade out
         const aiContainer = document.getElementById('aiMessageContainer');
         if (aiContainer) {
             const contentDiv = aiContainer.querySelector('.message-content');
             const typingDots = contentDiv.querySelector('.typing-dots');
             if (typingDots) {
-                typingDots.remove();
+                typingDots.classList.add('typing-dots-fade-out');
+                // Remove after fade out completes
+                setTimeout(() => {
+                    typingDots.remove();
+                }, 400);
+            }
+        }
+    }
+
+    hideLoadingMessages() {
+        const aiContainer = document.getElementById('aiMessageContainer');
+        if (aiContainer) {
+            const contentDiv = aiContainer.querySelector('.message-content');
+            if (contentDiv) {
+                const loadingContainer = contentDiv.querySelector('.loading-message-container');
+                if (loadingContainer) {
+                    loadingContainer.remove();
+                }
             }
         }
     }

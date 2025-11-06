@@ -1262,7 +1262,63 @@ h1, h2, h3, h4, h5, h6 {
     visibility: visible;
 }
 
-/* Typing Indicator */
+/* Loading Message Container */
+.loading-message-container {
+    position: relative;
+    min-height: 24px;
+    margin-top: 8px;
+    width: 100%;
+}
+
+.loading-message {
+    color: var(--text-primary);
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-normal);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+.loading-message-enter {
+    opacity: 0;
+    animation: loadingMessageFadeIn 0.4s ease-in-out forwards,
+               loadingMessagePulse 2s ease-in-out infinite;
+    animation-delay: 0s, 0.4s;
+}
+
+.loading-message-exit {
+    animation: loadingMessageFadeOut 0.4s ease-in-out forwards;
+}
+
+@keyframes loadingMessageFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes loadingMessageFadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes loadingMessagePulse {
+    0%, 100% {
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Typing Indicator (kept for backward compatibility) */
 .typing-indicator {
     display: flex;
     align-items: center;
@@ -1276,6 +1332,48 @@ h1, h2, h3, h4, h5, h6 {
 .typing-indicator.show {
     opacity: 1;
     transform: translateY(0);
+}
+
+/* Typing Dots */
+.typing-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-top: 8px;
+    transition: opacity 0.4s ease-in-out;
+}
+
+.typing-dots-fade-out {
+    opacity: 0;
+}
+
+.typing-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #666666;
+    animation: typingPulse 1.5s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(1) { 
+    animation-delay: 0s; 
+}
+.typing-dots span:nth-child(2) { 
+    animation-delay: 0.2s; 
+}
+.typing-dots span:nth-child(3) { 
+    animation-delay: 0.4s; 
+}
+
+@keyframes typingPulse {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 .ai-avatar {
@@ -1294,41 +1392,6 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 12px;
     font-weight: 600;
     color: white;
-}
-
-.typing-dots {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-}
-
-.typing-dots span {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: #666666;
-    animation: pulse 1.5s infinite ease-in-out;
-}
-
-.typing-dots span:nth-child(1) { 
-    animation-delay: 0s; 
-}
-.typing-dots span:nth-child(2) { 
-    animation-delay: 0.2s; 
-}
-.typing-dots span:nth-child(3) { 
-    animation-delay: 0.4s; 
-}
-
-@keyframes pulse {
-    0%, 100% {
-        opacity: 0.3;
-        transform: scale(0.8);
-    }
-    50% {
-        opacity: 1;
-        transform: scale(1);
-    }
 }
 
 /* AI Avatar Rainbow Animation */
