@@ -792,10 +792,10 @@ class ChatInterface {
             return 13200; // 13.2 seconds
         } else if (lowerMessage.includes('subscriptions') || 
                    lowerMessage.includes('subscription')) {
-            return 30000; // 30 seconds
+            return 17600; // 17.6 seconds
         } else if (lowerMessage.includes('experimental features') || 
                    lowerMessage.includes('experimental')) {
-            return 60000; // 60 seconds
+            return 40000; // 40 seconds
         }
         
         // Default loading time
@@ -837,7 +837,6 @@ class ChatInterface {
             'Almost there. Finalizing results…',
             'Preparing your recommendations…',
             'Performing a deeper check to refine the output…',
-            'Optimizing your answer for clarity…',
             'Verifying results before displaying them…'
         ];
 
